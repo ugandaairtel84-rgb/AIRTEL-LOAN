@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e60000">
+<title>Quick Loan Application</title>
+
+<style>
+:root {
+  --red: #e60000;
+  --red-dark: #bd0000;
+  --pink: #fff0f2;
+  --dark: #252525;
+  --muted: #747474;
+  --line: #e8e8e8;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--dark);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  max-width: 600px;
+  margin: auto;
+  padding: 22px 18px 10px;
+  text-align: center;
+}
+
+.brand-title {
+  margin: 0;
+  color: var(--red);
+  font-size: clamp(30px, 8vw, 43px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.brand-subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 12px 16px 28px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+button {
+  width: 100%;
+  min-height: 55px;
+  margin-top: 19px;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--red);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: var(--red-dark); }
+button:disabled { opacity: .6; cursor: wait; }
+.secondary { background: #292929; }
+.secondary:hover { background: #111; }
+
+.landing {
+  min-height: calc(100dvh - 145px);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero { text-align: center; padding-top: 8px; }
+
+.art {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: 30px;
+  letter-spacing: -.7px;
+  line-height: 1.2;
+  margin: 18px 0 10px;
+}
+
+.hero p {
+  max-width: 330px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.landing-bottom {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.card {
+  padding: 23px 19px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 5px 24px #00000008;
+}
+
+h2 { margin: 0 0 10px; font-size: 25px; }
+
+.description {
+  margin: 0 0 21px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.steps {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 25px;
+}
+
+.steps span {
+  height: 5px;
+  flex: 1;
+  border-radius: 8px;
+  background: #e8e8e8;
+}
+
+.steps .done { background: var(--red); }
+
+.section-title {
+  margin: 23px 0 5px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin: 17px 0 7px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px;
+  border: 1px solid #d5d5d5;
+  border-radius: 9px;
+  background: white;
+  color: var(--dark);
+  font: inherit;
+  font-size: 16px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #e6000028;
+  border-color: var(--red);
+}
+
+.message {
+  display: none;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.message.error {
+  display: block;
+  background: #fff0f0;
+  color: #a00000;
+}
+
+.message.info {
+  display: block;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.summary-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.summary-value {
+  font-size: 16px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.reference {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid #f0b9bf;
+  border-radius: 10px;
+  background: var(--pink);
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.spinner {
+  width: 52px;
+  height: 52px;
+  margin: 25px auto;
+  border: 5px solid #f2ced1;
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.center { padding: 30px 20px; text-align: center; }
+
+footer {
+  padding: 12px 20px 24px;
+  color: #888;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (min-height: 850px) {
+  .hero { padding-top: 25px; }
+  .art { max-width: 410px; }
+}
+
+@media (max-width: 380px) {
+  main { padding: 8px 13px 24px; }
+  .card { padding: 19px 15px; }
+  .hero h1 { font-size: 27px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2s; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 class="brand-title">Quick Loan Application</h1>
+  <p class="brand-subtitle">A simple mobile application experience</p>
+</header>
+
+<main>
+
+  <!-- PAGE 1: LANDING -->
+  <section id="page1" class="page active landing">
+    <div class="hero">
+
+      <svg class="art" viewBox="0 0 390 350"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img" aria-label="Mobile application illustration">
+
+        <path d="M38 104C5 65 62 30 107 49C143 3 207 27 216 66C277 41 337 68 329 120C379 149 362 195 327 216C359 266 302 310 254 292C209 332 151 309 128 286C74 309 29 272 47 231C-1 207 5 144 38 104Z" fill="#fff0f2"/>
+        <ellipse cx="195" cy="303" rx="122" ry="16" fill="#f3dfe1"/>
+
+        <circle cx="69" cy="100" r="28" fill="#e60000"/>
+        <path d="M57 100l8 8 16-17" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <circle cx="317" cy="145" r="23" fill="#f7c9ce"/>
+        <path d="M307 145h20M317 135v20" stroke="#e60000" stroke-width="4" stroke-linecap="round"/>
+
+        <rect x="111" y="64" width="168" height="246" rx="24" fill="#e60000"/>
+        <rect x="120" y="75" width="150" height="224" rx="16" fill="white"/>
+        <rect x="166" y="83" width="59" height="5" rx="3" fill="#e4e4e4"/>
+        <rect x="136" y="102" width="80" height="7" rx="3" fill="#333"/>
+        <rect x="136" y="116" width="105" height="5" rx="3" fill="#ddd"/>
+
+        <rect x="135" y="136" width="120" height="85" rx="12" fill="#ffe4e7"/>
+        <path d="M145 208c5-29 20-42 49-42s39 13 45 42" fill="#e60000"/>
+        <ellipse cx="194" cy="160" rx="18" ry="22" fill="#c98268"/>
+        <path d="M176 158c-2-21 8-29 20-29 13 0 20 9 19 24l-11-9-13 2-15 12z" fill="#252525"/>
+
+        <rect x="137" y="234" width="116" height="16" rx="5" fill="#f2f2f2"/>
+        <rect x="145" y="240" width="57" height="4" rx="2" fill="#ccc"/>
+        <rect x="137" y="258" width="116" height="16" rx="5" fill="#f2f2f2"/>
+        <rect x="145" y="264" width="76" height="4" rx="2" fill="#ccc"/>
+        <rect x="137" y="280" width="116" height="11" rx="5" fill="#e60000"/>
+
+        <rect x="235" y="164" width="113" height="48" rx="12" fill="#292929"/>
+        <path d="M249 212l-3 14 18-14" fill="#292929"/>
+        <circle cx="259" cy="188" r="4" fill="white"/>
+        <circle cx="281" cy="188" r="4" fill="white"/>
+        <circle cx="303" cy="188" r="4" fill="white"/>
+
+        <circle cx="78" cy="251" r="25" fill="white"/>
+        <circle cx="78" cy="251" r="20" fill="#e60000"/>
+        <path d="M68 251l7 7 14-15" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <h1>Your next step starts here</h1>
+      <p>Complete your application in a few simple steps, right from your phone.</p>
+    </div>
+
+    <div class="landing-bottom">
+      <button type="button" id="applyNow">Apply Now</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: APPLICATION FORM -->
+  <section id="page2" class="page">
+    <div class="card">
+      <div class="steps">
+        <span class="done"></span>
+        <span class="done"></span>
+        <span></span>
+      </div>
+
+      <h2>Application Details</h2>
+      <p class="description">Fill in your details below to continue.</p>
+
+      <form id="applicationForm">
+        <p class="section-title">Personal Information</p>
+
+        <label for="fullName">Applicant Full Name</label>
+        <input id="fullName" name="fullName"
+               autocomplete="name" maxlength="100"
+               placeholder="Enter your full name" required>
+
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" type="tel"
+               inputmode="tel" autocomplete="tel"
+               maxlength="20" placeholder="Enter your phone number" required>
+
+        <label for="email">Email Address (Optional)</label>
+        <input id="email" name="email" type="email"
+               autocomplete="email" maxlength="150"
+               placeholder="Enter email address">
+
+        <p class="section-title">Loan Information</p>
+
+        <label for="loanType">Loan Type</label>
+        <select id="loanType" name="loanType" required>
+          <option value="">Choose a loan type</option>
+          <option value="Personal">Personal Loan</option>
+          <option value="Business">Business Loan</option>
+          <option value="Emergency">Emergency Loan</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="amount">Amount (UGX)</label>
+        <select id="amount" name="amount" required>
+          <option value="">Choose an amount</option>
+        </select>
+
+        <label for="term">Repayment Term</label>
+        <select id="term" name="term" required>
+          <option value="">Choose repayment term</option>
+          <option value="1">1 Month</option>
+          <option value="2">2 Months</option>
+          <option value="3">3 Months</option>
+          <option value="6">6 Months</option>
+          <option value="9">9 Months</option>
+          <option value="12">12 Months</option>
+        </select>
+
+        <p class="description" style="margin-top:18px">
+          Your application details will be sent to the administrator for review.
+        </p>
+
+        <button type="submit" id="reviewButton">Continue</button>
+        <div id="formError" class="message" role="alert"></div>
+      </form>
+
+      <button type="button" class="secondary" id="backTo1">Back</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="loadingPage" class="page">
+    <div class="card center">
+      <h2>Processing Application</h2>
+      <div class="spinner" role="status" aria-label="Loading"></div>
+      <p class="description">Please wait...</p>
+    </div>
+  </section>
+
+  <!-- PAGE 3: REVIEW -->
+  <section id="page3" class="page">
+    <div class="card">
+      <div class="steps">
+        <span class="done"></span>
+        <span class="done"></span>
+        <span class="done"></span>
+      </div>
+
+      <h2>Review Your Details</h2>
+      <p class="description">Check your application details below.</p>
+
+      <div id="reviewDetails"></div>
+
+      <p class="description">Keep your application reference for future enquiries.</p>
+      <div class="reference" id="applicationReference"></div>
+
+      <div id="notificationMessage" class="message info" role="status"></div>
+
+      <button type="button" id="continueToCongratulations">Continue</button>
+      <button type="button" class="secondary" id="editDetails">Edit Details</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>Quick Loan Application</footer>
+
+<script>
+const CONGRATULATIONS_URL =
+  "https://mtn-momo-easy-loans-90yn.onrender.com/";
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.toggle("active", page.id === id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showError(id, message) {
+  const element = document.getElementById(id);
+  element.textContent = message;
+  element.className = "message error";
+}
+
+function clearError(id) {
+  const element = document.getElementById(id);
+  element.textContent = "";
+  element.className = "message";
+}
+
+function formatAmount(value) {
+  return Number(value).toLocaleString("en-UG");
+}
+
+const amountSelect = document.getElementById("amount");
+
+for (let amount = 500000; amount <= 14500000; amount += 500000) {
+  const option = document.createElement("option");
+  option.value = String(amount);
+  option.textContent = "UGX " + formatAmount(amount);
+  amountSelect.appendChild(option);
+}
+
+let currentApplication = null;
+let currentReference = "";
+
+document.getElementById("applyNow").addEventListener("click", () => {
+  showPage("page2");
+});
+
+document.getElementById("backTo1").addEventListener("click", () => {
+  showPage("page1");
+});
+
+function addReviewRow(container, label, value) {
+  const row = document.createElement("div");
+  row.className = "summary-row";
+
+  const labelElement = document.createElement("span");
+  labelElement.className = "summary-label";
+  labelElement.textContent = label;
+
+  const valueElement = document.createElement("span");
+  valueElement.className = "summary-value";
+  valueElement.textContent = value || "Not provided";
+
+  row.append(labelElement, valueElement);
+  container.appendChild(row);
+}
+
+function renderReview(application, reference) {
+  const container = document.getElementById("reviewDetails");
+  container.replaceChildren();
+
+  const loanNames = {
+    Personal: "Personal Loan",
+    Business: "Business Loan",
+    Emergency: "Emergency Loan",
+    Other: "Other"
+  };
+
+  addReviewRow(container, "Applicant", application.fullName);
+  addReviewRow(container, "Phone Number", application.phone);
+  addReviewRow(container, "Email", application.email || "Not provided");
+  addReviewRow(
+    container, "Loan Type",
+    loanNames[application.loanType] || application.loanType
+  );
+  addReviewRow(
+    container, "Amount",
+    "UGX " + formatAmount(application.amount)
+  );
+  addReviewRow(
+    container, "Repayment Term",
+    application.term + " month(s)"
+  );
+
+  document.getElementById("applicationReference").textContent = reference;
+}
+
+document.getElementById("applicationForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearError("formError");
+
+  const button = document.getElementById("reviewButton");
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  currentApplication = {
+    fullName: document.getElementById("fullName").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    loanType: document.getElementById("loanType").value,
+    amount: Number(document.getElementById("amount").value),
+    term: Number(document.getElementById("term").value)
+  };
+
+  showPage("loadingPage");
+
+  try {
+    const response = await fetch("/api/applications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(currentApplication)
+    });
+
+    let result;
+
+    try {
+      result = await response.json();
+    } catch {
+      throw new Error("The server returned an unexpected response.");
+    }
+
+    if (!response.ok) {
+      throw new Error(result.error || "Unable to submit the application.");
+    }
+
+    if (!result.reference) {
+      throw new Error("The application reference was not returned.");
+    }
+
+    currentReference = result.reference;
+
+    try {
+      localStorage.setItem("lastApplicationReference", currentReference);
+    } catch (error) {}
+
+    renderReview(currentApplication, currentReference);
+
+    const notification = document.getElementById("notificationMessage");
+
+    if (result.telegramSent === true) {
+      notification.textContent =
+        "Your application was saved and the administrator was notified.";
+    } else {
+      notification.textContent =
+        "Your application was saved, but Telegram delivery could not be confirmed.";
+    }
+
+    notification.className = "message info";
+    showPage("page3");
+
+  } catch (error) {
+    showPage("page2");
+    showError("formError", error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Continue";
+  }
+});
+
+document.getElementById("editDetails").addEventListener("click", () => {
+  showPage("page2");
+});
+
+document.getElementById("continueToCongratulations").addEventListener("click", () => {
+  window.location.assign(CONGRATULATIONS_URL);
+});
+</script>
+
+</body>
+</html>
